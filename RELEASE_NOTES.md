@@ -1,3 +1,8 @@
+Version 1.28.3 (2026-11-29)
+-------------------
+- improvement for corrupt file handling in PGM readfiles
+
+
 Version 1.28.2 (2026-11-19)
 -------------------
 - ATM documentation update

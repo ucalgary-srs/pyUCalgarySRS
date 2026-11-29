@@ -531,6 +531,19 @@ def __rgb_readfile_worker_png(file_obj):
             error_message = "image data read failure: %s" % (str(e))
             continue  # skip to next frame
 
+    # cross-check that every image frame read in has exactly one matching metadata record
+    #
+    # NOTE: a mismatch means the file is corrupt (ie. a frame is missing its metadata, or the
+    # file is truncated after a frame's metadata but before its image data). If not flagged,
+    # the per-file metadata list would be misaligned with the image frames when merged with
+    # other files, and leave empty placeholder metadata dictionaries behind.
+    if (file_obj["no_metadata"] is False and images.size > 0 and len(metadata_dict_list) != images.shape[-1]):
+        if (file_obj["quiet"] is False):
+            print("Mismatch between number of image frames (%d) and metadata records (%d) (file='%s')" %
+                  (images.shape[-1], len(metadata_dict_list), file_obj["filename"]))
+        problematic = True
+        error_message = "mismatch between number of image frames (%d) and metadata records (%d)" % (images.shape[-1], len(metadata_dict_list))
+
     # cleanup
     #
     # NOTE: we only clean up the working dir if we created it
@@ -783,6 +796,19 @@ def __rgb_readfile_worker_pgm(file_obj):
 
     # close gzip file
     unzipped.close()
+
+    # cross-check that every image frame read in has exactly one matching metadata record
+    #
+    # NOTE: a mismatch means the file is corrupt (ie. a frame is missing its metadata, or the
+    # file is truncated after a frame's metadata but before its image data). If not flagged,
+    # the per-file metadata list would be misaligned with the image frames when merged with
+    # other files, and leave empty placeholder metadata dictionaries behind.
+    if (file_obj["no_metadata"] is False and images.size > 0 and len(metadata_dict_list) != images.shape[-1]):
+        if (file_obj["quiet"] is False):
+            print("Mismatch between number of image frames (%d) and metadata records (%d) (file='%s')" %
+                  (images.shape[-1], len(metadata_dict_list), file_obj["filename"]))
+        problematic = True
+        error_message = "mismatch between number of image frames (%d) and metadata records (%d)" % (images.shape[-1], len(metadata_dict_list))
 
     # set the site/device uids, or inject the site and device UIDs if they are missing
     if ("Site unique ID" not in metadata_dict):

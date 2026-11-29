@@ -381,6 +381,19 @@ def __blueline_readfile_worker(file, first_record=False, no_metadata=False, star
     # close gzip file
     unzipped.close()
 
+    # cross-check that every image frame read in has exactly one matching metadata record
+    #
+    # NOTE: a mismatch means the file is corrupt (ie. a frame is missing its metadata, or the
+    # file is truncated after a frame's metadata but before its image data). If not flagged,
+    # the per-file metadata list would be misaligned with the image frames when merged with
+    # other files, and leave empty placeholder metadata dictionaries behind.
+    if (no_metadata is False and images.size > 0 and len(metadata_dict_list) != images.shape[-1]):
+        if (quiet is False):
+            print("Mismatch between number of image frames (%d) and metadata records (%d) (file='%s')" %
+                  (images.shape[-1], len(metadata_dict_list), file))
+        problematic = True
+        error_message = "mismatch between number of image frames (%d) and metadata records (%d)" % (images.shape[-1], len(metadata_dict_list))
+
     # check to see if the image is empty
     image_size_is_zero = False
     if (start_time is None and end_time is None):
