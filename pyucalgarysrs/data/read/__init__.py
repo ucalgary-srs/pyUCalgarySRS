@@ -78,6 +78,7 @@ class ReadManager:
         "TREX_NIR_CALIBRATION_FLATFIELD_IDLSAV",
         "TREX_BLUE_CALIBRATION_RAYLEIGHS_IDLSAV",
         "TREX_BLUE_CALIBRATION_FLATFIELD_IDLSAV",
+        "TREX_BLUE_CALIBRATION_DARKTEMPLATE_IDLSAV",
     ]
     __VALID_GRID_READFILE_DATASETS = [
         "THEMIS_ASI_GRID_MOSV001",
@@ -1379,6 +1380,7 @@ class ReadManager:
             file_type = filename_split[1].lower()
             flat_field_multiplier_value = None
             rayleighs_perdn_persecond_value = None
+            dark_template_value = None
             if (file_type == "flatfield"):
                 for key in item.keys():
                     if ("flat_field_multiplier" in key):
@@ -1393,6 +1395,12 @@ class ReadManager:
                 for key in item.keys():
                     if ("rper_dnpersecond" in key):
                         rayleighs_perdn_persecond_value = item[key]
+                        break
+            elif (file_type == "darktemplate"):
+                for key in item.keys():
+                    if ("dark_template" in key):
+                        # flip vertically
+                        dark_template_value = np.flip(item[key], axis=0)
                         break
 
             # set input data dir and skymap filename (may exist in the calibration file, may not)
@@ -1423,6 +1431,7 @@ class ReadManager:
                 detector_uid=detector_uid,
                 flat_field_multiplier=flat_field_multiplier_value,
                 rayleighs_perdn_persecond=rayleighs_perdn_persecond_value,
+                dark_template=dark_template_value,
                 generation_info=generation_info_obj,
             )
 

@@ -1,3 +1,8 @@
+Version 1.29.0 (2026-12-14)
+-------------------
+- added support for reading TREx Blueline dark template calibration files, added `dark_template` attribute to Calibration objects
+
+
 Version 1.28.3 (2026-11-29)
 -------------------
 - improvement for corrupt file handling in PGM readfiles

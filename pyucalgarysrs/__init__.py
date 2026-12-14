@@ -33,7 +33,7 @@ Basic usage:
 """
 
 # versioning info
-__version__ = "1.28.3"
+__version__ = "1.29.0"
 
 # documentation
 __pdoc__ = {"pyucalgarysrs": False}

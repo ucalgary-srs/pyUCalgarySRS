@@ -540,6 +540,10 @@ class Calibration:
             Calibrated flat field array. This value will be None if a rayleighs calibration file was 
             read instead of a flatfield calibration file.
         
+        dark_template (ndarray): 
+            Dark template array. This value will be None unless a dark template calibration file 
+            was read.
+        
         dataset (Dataset): 
             The `Dataset` object for this data.
     """
@@ -549,6 +553,7 @@ class Calibration:
     generation_info: CalibrationGenerationInfo
     rayleighs_perdn_persecond: Optional[float] = None
     flat_field_multiplier: Optional[ndarray] = None
+    dark_template: Optional[ndarray] = None
     dataset: Optional[Dataset] = None
 
     def pretty_print(self):
