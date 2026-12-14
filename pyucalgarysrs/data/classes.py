@@ -389,7 +389,7 @@ class Skymap:
             Elevation angle from horizon, for each image pixel (in degrees)
         
         full_azimuth (ndarray | None): 
-            Local azimuth angle from 0 degrees north, positive moving east (in degrees). None for TREx Spectrograph.
+            Local azimuth angle from 0 degrees north, positive moving east (in degrees). None for early TREx Spectrograph skymaps.
         
         full_map_altitude (ndarray): 
             Altitudes that image coordinates are mapped to (in kilometers)

@@ -1250,8 +1250,13 @@ class ReadManager:
             # flip certain things
             if ("spect_skymap" in os.path.basename(item["filename"])):
                 # flip n/s
+                #
+                # NOTE: azimuth was not present in early spectrograph skymap files, so
+                # we conditionally add it
                 full_elevation_flipped = np.flip(item_recarray.full_elevation, axis=0)
                 full_azimuth_flipped = None
+                if (np.ndim(item_recarray.full_azimuth) > 0):  # pragma: nocover-ok
+                    full_azimuth_flipped = np.flip(item_recarray.full_azimuth, axis=0)
                 full_map_latitude_flipped = np.flip(item_recarray.full_map_latitude, axis=1)
                 full_map_longitude_flipped = np.flip(item_recarray.full_map_longitude, axis=1)
             elif ("rego_skymap" in os.path.basename(item["filename"])):
