@@ -1,7 +1,9 @@
-Version 1.29.0 (2026-12-14)
+Version 1.29.0 (2026-12-16)
 -------------------
 - added support for reading TREx Blueline dark template calibration files, added `dark_template` attribute to Calibration objects
 - `full_azimuth` is now set for TREx Spectrograph skymaps that have it
+- dropped support for Python 3.10; Python 3.11+ is now required
+- added support for Python 3.14
 
 
 Version 1.28.3 (2026-11-29)

@@ -22,18 +22,15 @@ packages = [
 
 [tool.poetry.urls]
 "API Reference" = "https://docs-pyucalgarysrs.phys.ucalgary.ca/"
-"UCalgary SRS Open Data Platform" = "https://data.phys.ucalgary.ca"
+"UCalgary SRS Open Science Platform" = "https://data.phys.ucalgary.ca"
 
 [tool.poetry.dependencies]
-python = ">=3.10"
+python = ">=3.11"
 requests = "^2.28.0"
 humanize = "^4.4.0"
 texttable = "^1.6.4"
 tqdm = "^4.61.2"
-numpy = [
-    {version = ">=1.21.0,<2.3.0", python = ">=3.10,<3.11"},
-    {version = ">=1.21.0,<3.0.0", python = ">=3.11"}
-]
+numpy = ">=1.21.0,<3.0.0"
 opencv-python = ">=4.4.0,<6.0.0"
 h5py = "^3.1.0"
 scipy = "^1.9.0"
